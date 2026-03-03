@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+    window.onload = function() {
+        res = fetch("https://imdb.iamidiotareyoutoo.com/search?q=mulholland drive")
+        .then(res => res.text())
+        .then(data => {
+            data = JSON.parse(data);
+            document.getElementById("title").innerHTML += JSON.stringify(data.description[0]["#TITLE"]).replace('"', '').replace('"', '');
+            document.getElementById("actors").innerHTML += JSON.stringify(data.description[0]["#ACTORS"]).replace('"', '').replace('"', '');
+            document.getElementById("year").innerHTML += JSON.stringify(data.description[0]["#YEAR"]).replace('"', '').replace('"', '');
+            document.getElementById("poster").setAttribute("src", JSON.stringify(data.description[0]["#IMG_POSTER"]).replace('"', '').replace('"', ''))
+        })
+        .catch(error => console.log(error));
+    }
+</script>
+<body>
+    <div id="result">
+        <div id="title">Movie: </div>
+        <div id="actors">Starring: </div>
+        <div id="year">Release Year: </div>
+        <div><img id="poster" src="" style="height: 300px"/></div>
+    </div>
+</body>
+</html>
